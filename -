@@ -1,0 +1,33 @@
+; Symbol table 
+; name true type Type.STRING location 0x10000000 value "True\n"
+; name false type Type.STRING location 0x10000004 value "False\n"
+; name a type Type.FLOAT location 0x20000000
+; name b type Type.FLOAT location 0x20000004
+
+.section .text
+;Current temp: 
+;IR Code: 
+FIMM.S f0, 3.0
+LA t0, 536870912
+FSW f0, 0(t0)
+FIMM.S f1, 2.0
+LA t1, 536870916
+FSW f1, 0(t1)
+LA t2, 536870912
+FLW f2, 0(t2)
+LA t3, 536870916
+FLW f3, 0(t3)
+FLT.S f2, f3, else1
+LA t4, 268435456
+PUTS t4
+J done1
+else1:
+LA t5, 268435460
+PUTS t5
+done1:
+LI t6, 0
+HALT
+
+.section .strings
+0x10000000 "True\n"
+0x10000004 "False\n"
